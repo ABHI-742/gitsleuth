@@ -128,7 +128,7 @@ No test calls the Claude API, and no secrets are needed.
 
 ## What has been verified
 
-**Verified by the test suite, on Windows with Python 3.12:**
+**Verified by the test suite**, locally on Windows with Python 3.12 and in GitHub Actions on Ubuntu (Python 3.11 and 3.12) and Windows (Python 3.12), first passing on 2026-11-01:
 
 - The real client discovers and calls the real servers over stdio and Streamable HTTP.
 - A hung call times out and is retried. A crashed stdio server is restarted and the call retried. A tool that does not declare itself safe is not retried.
@@ -140,7 +140,6 @@ No test calls the Claude API, and no secrets are needed.
 **Not verified:**
 
 - **Real Claude calls.** The agent has only run with scripted models and scripted HTTP responses. So the API has not confirmed that it accepts these requests, and the quality of real investigations, the system prompt, and real token use and cost are all unmeasured.
-- **The GitHub Actions workflow.** It has not run yet, because the repository has not been pushed. The Linux and Python 3.11 jobs are therefore untested.
 - **Prompt injection resistance.** The system prompt tells the model to treat repository text as data, but no real model has been tested against it. What is tested is the limit on the damage: the tools cannot change the repository.
 - **Performance on large repositories.** No benchmarks have been run, so none are quoted.
 
